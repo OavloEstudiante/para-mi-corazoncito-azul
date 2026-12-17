@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para mi corazoncito azul ✨ — Pablo &amp; Emily</title>
+  <meta name="theme-color" content="#050a18" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="starfield-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="nebula nebula-1" aria-hidden="true"></div>
+  <div class="nebula nebula-2" aria-hidden="true"></div>
+
+  <!-- Barra superior minimalista -->
+  <header class="topbar">
+    <div class="music-mini">
+      <button id="btn-prev-track" class="icon-btn" title="Canción anterior" aria-label="Canción anterior">⏮</button>
+      <button id="btn-play-pause" class="icon-btn play-btn" title="Reproducir o pausar" aria-label="Reproducir o pausar">▶</button>
+      <button id="btn-next-track" class="icon-btn" title="Siguiente canción" aria-label="Siguiente canción">⏭</button>
+      <button id="btn-open-playlist" class="track-pill" title="Abrir lista de canciones">
+        <span class="pulse-dot"></span>
+        <span id="current-track-label">Toca ▶ para nuestra música</span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <span id="slide-counter">01 / 15</span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-playlist-icon" class="icon-btn" title="Lista de canciones" aria-label="Abrir playlist">🎵</button>
+      <button id="btn-fullscreen" class="icon-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+    </div>
+
+    <div class="progress-rail">
+      <div id="slide-progress-bar"></div>
+    </div>
+  </header>
+
+  <!-- Panel lateral de la playlist -->
+  <aside id="playlist-drawer" class="playlist-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h3>Nuestra Playlist 💙</h3>
+        <p id="playlist-subtitle">33 canciones para ti, muchi</p>
+      </div>
+      <button id="btn-close-playlist" class="icon-btn" aria-label="Cerrar playlist">✕</button>
+    </div>
+    <div class="drawer-progress-wrap">
+      <span id="audio-current-time">0:00</span>
+      <input type="range" id="audio-seek" min="0" max="100" value="0" aria-label="Progreso de la canción" />
+      <span id="audio-duration">0:00</span>
+    </div>
+    <div class="drawer-filters" id="drawer-filters">
+      <button class="chip active" data-filter="all">Todas</button>
+      <button class="chip" data-filter="pop">Pop / Bruno</button>
+      <button class="chip" data-filter="salsa">Salsa</button>
+      <button class="chip" data-filter="mexico">México 🇲🇽</button>
+      <button class="chip" data-filter="ecuador">Ecuador 🇪🇨</button>
+    </div>
+    <ul id="playlist-items" class="playlist-items"></ul>
+  </aside>
+  <div id="drawer-backdrop" class="backdrop hidden"></div>
+
+  <!-- Contenedor principal de las 15 diapositivas -->
+  <main id="deck" class="deck">
+
+    <!-- SLIDE 1: PORTADA CON ÓRBITA DE LAS 15 FOTOS (foto1 a foto15) -->
+    <section class="slide active" data-slide="1">
+      <div class="hero-orbit-scene">
+        <div class="hero-orbit-rings" aria-hidden="true"></div>
+        <div id="hero-satellites" class="hero-satellites" aria-label="Galería orbital de fotos"></div>
+
+        <div class="hero-core">
+          <span class="hero-edition-pill">Edición única · 16.03.2025 → ∞</span>
+          <p class="eyebrow">Quito 🇪🇨 · Bajo el mismo cielo · México 🇲🇽</p>
+          <div class="hero-photo-ring" id="hero-main-ring" title="Toca para ampliar">
+            <img data-photo="1" alt="Emily, mi corazoncito azul" class="smart-photo hero-photo" />
+          </div>
+          <h1 class="script-title">Para mi corazoncito azul</h1>
+          <h2 class="hero-name">Emily Castillo</h2>
+          <p class="hero-sub">
+            Hice un universo lleno de estrellas solo para ti. Cada círculo, cada canción y cada rincón de este viaje existe porque te amo <strong>muchi</strong>.
+          </p>
+          <div class="cta-row">
+            <button id="btn-enter-universe" class="btn-gold">Entrar a nuestro universo ✨</button>
+          </div>
+          <p class="tiny-hint">Toca cualquier círculo para ver la foto grande o el cielo para lanzar estrellas fugaces</p>
+        </div>
+
+        <div id="hero-mobile-orbits" class="hero-mobile-orbits" aria-label="Más fotos en círculos"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: CONTADORES EN VIVO + SELECTOR DE FOTOS CON FLECHAS -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">El reloj de nuestro universo</p>
+        <h2 class="slide-title">Cada segundo contigo cuenta</h2>
+        <div class="counter-tabs" role="tablist">
+          <button class="tab-btn active" data-mode="sinceStart">Desde el 16 Mar 2025</button>
+          <button class="tab-btn" data-mode="sinceResume">Reencuentro 06 Mar 2026</button>
+          <button class="tab-btn" data-mode="netTogether">Días reales juntos</button>
+        </div>
+        <div class="counter-layout">
+          <div class="counter-side-photo">
+            <div class="photo-switcher">
+              <button id="s2-prev-photo" class="mini-arrow" aria-label="Foto anterior">‹</button>
+              <div class="switcher-frame">
+                <img id="s2-photo" alt="Recuerdo especial" class="smart-photo framed-photo photo-fade" />
+                <span id="s2-photo-badge" class="frame-counter-pill">02 / 15</span>
+              </div>
+              <button id="s2-next-photo" class="mini-arrow" aria-label="Foto siguiente">›</button>
+            </div>
+            <span id="s2-photo-caption" class="photo-caption-pill">El inicio de mi sonrisa ✨</span>
+          </div>
+
+          <div class="counter-grid-wrap">
+            <div class="time-grid" id="live-counter-grid">
+              <div class="time-box"><span id="cnt-days">0</span><small>Días</small></div>
+              <div class="time-box"><span id="cnt-hours">00</span><small>Horas</small></div>
+              <div class="time-box"><span id="cnt-mins">00</span><small>Minutos</small></div>
+              <div class="time-box"><span id="cnt-secs">00</span><small>Segundos</small></div>
+            </div>
+            <p id="counter-note" class="counter-note">
+              Desde aquel 16 de marzo de 2025 en que coincidimos y mi vida se llenó de azul y oro.
+            </p>
+            <div class="mini-stats mini-stats-4">
+              <div><strong id="stat-heartbeats">0</strong><span>latidos aprox. por ti</span></div>
+              <div><strong>33</strong><span>canciones dedicadas</span></div>
+              <div><strong>2</strong><span>países bajo una luna</span></div>
+              <div><strong>∞</strong><span>ganas de abrazarte</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LÍNEA DEL TIEMPO (CAMBIA LA FOTO + AUTO REPRODUCIR) -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Nuestra historia en las estrellas</p>
+        <h2 class="slide-title">Cada etapa nos trajo aquí</h2>
+        <div class="timeline-track" id="timeline-track">
+          <button class="tl-node active" data-index="0"><span>16 Mar 2025</span></button>
+          <button class="tl-node" data-index="1"><span>2025</span></button>
+          <button class="tl-node" data-index="2"><span>14 Dic 2025</span></button>
+          <button class="tl-node" data-index="3"><span>06 Mar 2026</span></button>
+          <button class="tl-node" data-index="4"><span>Hoy → ∞</span></button>
+        </div>
+        <div class="timeline-detail">
+          <div class="tl-photo-box">
+            <img id="tl-photo" alt="Recuerdo de esta fecha" class="smart-photo tl-photo photo-fade" />
+            <span id="tl-chapter-pill" class="chapter-pill">Capítulo 01 / 05</span>
+          </div>
+          <div class="tl-text">
+            <span id="tl-date" class="gold-badge">16 de marzo de 2025</span>
+            <h3 id="tl-title">La primera estrella</h3>
+            <p id="tl-desc"></p>
+            <div class="tl-controls">
+              <button id="tl-prev" class="icon-btn" aria-label="Capítulo anterior">‹</button>
+              <button id="tl-auto-btn" class="btn-outline btn-sm">▶ Historia automática</button>
+              <button id="tl-next" class="icon-btn" aria-label="Siguiente capítulo">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: MAPA QUITO ↔ MÉXICO CON CIELO EN VIVO Y MENSAJE DE UNIÓN -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Dos ciudades, una sola constelación</p>
+        <h2 class="slide-title">Quito 🇪🇨 ↔ México 🇲🇽</h2>
+        <div class="map-layout">
+          <div class="map-stage">
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 500 260" class="route-svg" aria-label="Mapa entre Quito y México">
+                <defs>
+                  <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#4fc3f7" />
+                    <stop offset="50%" stop-color="#f9e076" />
+                    <stop offset="100%" stop-color="#4fc3f7" />
+                  </linearGradient>
+                </defs>
+                <circle cx="250" cy="130" r="108" fill="none" stroke="rgba(212,175,55,0.13)" stroke-dasharray="4 6" />
+                <circle cx="250" cy="130" r="158" fill="none" stroke="rgba(79,195,247,0.09)" stroke-dasharray="2 8" />
+                <path id="flight-arc" d="M 105 88 Q 250 18 395 190" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-dasharray="7 7" />
+
+                <circle cx="105" cy="88" r="9" fill="#4fc3f7" />
+                <circle cx="105" cy="88" r="16" fill="none" stroke="#4fc3f7" stroke-opacity="0.45" />
+                <text x="105" y="64" text-anchor="middle" fill="#f9e076" font-size="13" font-weight="600">México 🇲🇽</text>
+                <text x="105" y="114" text-anchor="middle" fill="#cbd5e1" font-size="10">Tu cielo</text>
+
+                <circle cx="395" cy="190" r="9" fill="#f9e076" />
+                <circle cx="395" cy="190" r="16" fill="none" stroke="#f9e076" stroke-opacity="0.45" />
+                <text x="395" y="218" text-anchor="middle" fill="#f9e076" font-size="13" font-weight="600">Quito 🇪🇨</text>
+                <text x="395" y="233" text-anchor="middle" fill="#cbd5e1" font-size="10">Mi cielo</text>
+
+                <text id="heart-mx" x="105" y="95" text-anchor="middle" font-size="23">💙</text>
+                <text id="heart-ec" x="395" y="197" text-anchor="middle" font-size="23">💙</text>
+                <text id="heart-collide" x="250" y="102" text-anchor="middle" font-size="34" opacity="0">✨💛✨</text>
+              </svg>
+
+              <div id="hearts-united-banner" class="united-banner hidden">
+                <span class="united-hearts">💙 ✨ 💛</span>
+                <h3>Te amo muchi mi corazoncito azul</h3>
+                <p>Ni kilómetros ni fronteras nos detienen: nuestros cielos siempre laten al mismo ritmo.</p>
+              </div>
+            </div>
+
+            <div class="slider-control">
+              <label for="distance-slider">Desliza para borrar los kilómetros: <strong id="km-display">3,130 km</strong></label>
+              <input type="range" id="distance-slider" min="0" max="100" value="0" />
+            </div>
+            <div class="cta-row compact-row">
+              <button id="btn-auto-unite" class="btn-gold-sm">Acercarnos ahora ✨</button>
+              <p id="map-message" class="map-message">Mueve la barra y mira cómo nuestros corazones se encuentran.</p>
+            </div>
+          </div>
+
+          <div class="map-side">
+            <img data-photo="4" alt="Recuerdo a distancia" class="smart-photo framed-photo-sm" />
+            <div class="clocks-row">
+              <div class="clock-chip">
+                <div>
+                  <span>Quito 🇪🇨</span>
+                  <small id="sky-quito" class="sky-status">🌙 Bajo estrellas</small>
+                </div>
+                <strong id="clock-quito">--:--:--</strong>
+              </div>
+              <div class="clock-chip">
+                <div>
+                  <span>México 🇲🇽</span>
+                  <small id="sky-mexico" class="sky-status">🌙 Bajo estrellas</small>
+                </div>
+                <strong id="clock-mexico">--:--:--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: POLAROIDS 3D CON CINTA DORADA -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Recuerdos en gravedad cero</p>
+        <h2 class="slide-title">Toca cada Polaroid para leer el secreto</h2>
+        <div class="polaroid-stage" id="polaroid-stage">
+          <div class="polaroid" style="--rot:-6deg" tabindex="0">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <img data-photo="5" alt="Polaroid 1" class="smart-photo" />
+                <span>Favorita #1</span>
+                <em class="flip-cue">Toca para girar ↻</em>
+              </div>
+              <div class="polaroid-back">
+                <p>No necesito estar frente a frente para saber que tienes el alma más bonita del universo. Te quiero <strong>muchi</strong>.</p>
+                <span>— Pablo 💙</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid" style="--rot:4deg" tabindex="0">
+            <span class="polaroid-tape tape-cyan" aria-hidden="true"></span>
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <img data-photo="6" alt="Polaroid 2" class="smart-photo" />
+                <span>Favorita #2</span>
+                <em class="flip-cue">Toca para girar ↻</em>
+              </div>
+              <div class="polaroid-back">
+                <p>Incluso en los días pesados de la U y mis proyectos, leer un mensaje tuyo me reinicia el corazón al instante.</p>
+                <span>— Tu lugar seguro ✨</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="polaroid" style="--rot:-3deg" tabindex="0">
+            <span class="polaroid-tape" aria-hidden="true"></span>
+            <div class="polaroid-inner">
+              <div class="polaroid-front">
+                <img data-photo="7" alt="Polaroid 3" class="smart-photo" />
+                <span>Favorita #3</span>
+                <em class="flip-cue">Toca para girar ↻</em>
+              </div>
+              <div class="polaroid-back">
+                <p>Si algún día me preguntan cómo se ve la suerte, les voy a hablar de haber coincidido contigo un 16 de marzo.</p>
+                <span>— Corazoncito azul 💫</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button id="btn-flip-all" class="btn-gold-sm">Voltear todas</button>
+          <button id="btn-shuffle-polaroids" class="btn-outline">Mezclar fotos ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CONSTELACIÓN INTERACTIVA 1–8 -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Une las estrellas</p>
+        <h2 class="slide-title">Forma nuestra constelación</h2>
+        <p class="slide-sub">Toca las estrellas en orden del <strong>1 al 8</strong> para descubrir lo que se ilumina en el cielo.</p>
+        <div class="constellation-meta">
+          <span id="constellation-progress-badge" class="gold-badge">Siguiente estrella: #1 de 8</span>
+        </div>
+        <div class="constellation-wrap">
+          <canvas id="constellation-canvas" width="640" height="320"></canvas>
+          <div id="constellation-reveal" class="constellation-reveal hidden">
+            <img data-photo="8" alt="Estrella de nuestra constelación" class="smart-photo mini-circle-photo" />
+            <div>
+              <h3>💙 Corazoncito Azul 💙</h3>
+              <p>Las estrellas siempre nos vuelven a dibujar juntos, sin importar la distancia.</p>
+            </div>
+          </div>
+        </div>
+        <div class="cta-row">
+          <button id="btn-reset-constellation" class="btn-outline">Reiniciar</button>
+          <button id="btn-auto-constellation" class="btn-gold-sm">Completar magia ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: FRASCO QUE SE LLENA DE ESTRELLITAS + CAMBIA DE FOTO -->
+    <section class="slide" data-slide="7">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">15 estrellitas de luz</p>
+        <h2 class="slide-title">¿Por qué te amo muchi?</h2>
+        <div class="jar-layout">
+          <div class="jar-stage">
+            <button id="love-jar-btn" class="love-jar" aria-label="Tocar el frasco para llenar una estrellita y descubrir una razón">
+              <div class="jar-lid">
+                <span class="lid-shine"></span>
+              </div>
+              <div class="jar-glass" id="jar-glass">
+                <div class="jar-glow-liquid" id="jar-glow-liquid"></div>
+                <div class="jar-stars-layer" id="jar-stars-layer"></div>
+                <span class="jar-label" id="jar-label">Tócame ✨</span>
+              </div>
+            </button>
+            <p class="jar-counter">Estrellitas en el frasco: <strong id="jar-count">0</strong> / 15</p>
+            <button id="btn-reset-jar" class="text-link hidden">Vaciar y volver a llenar ↺</button>
+          </div>
+
+          <div class="jar-note-area">
+            <div class="jar-photo-wrap">
+              <img id="jar-photo" data-photo="9" alt="Foto junto al frasco de razones" class="smart-photo jar-photo photo-fade" />
+              <span id="jar-photo-pill" class="frame-counter-pill">Recuerdo #09</span>
+            </div>
+            <div id="jar-note-card" class="jar-note-card">
+              <span class="gold-badge" id="jar-note-badge">Toca el frasco</span>
+              <p id="jar-note-text">Cada vez que lo toques, caerá una nueva estrella dentro del frasco, cambiará nuestra foto y descubrirás una razón más por la que te amo muchi.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: TRIVIA CON RACHA DE ACIERTOS -->
+    <section class="slide" data-slide="8">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Mini juego</p>
+        <h2 class="slide-title">¿Qué tanto nos conocemos, muchi?</h2>
+        <div id="trivia-container" class="trivia-box">
+          <div class="trivia-head">
+            <span id="trivia-progress">Pregunta 1 de 5</span>
+            <div class="trivia-badges">
+              <span id="trivia-streak" class="streak-pill hidden">Racha x0 🔥</span>
+              <span id="trivia-score-badge">Puntos: 0</span>
+            </div>
+          </div>
+          <div class="trivia-bar"><div id="trivia-bar-fill"></div></div>
+          <h3 id="trivia-question"></h3>
+          <div id="trivia-options" class="trivia-options"></div>
+          <p id="trivia-feedback" class="trivia-feedback"></p>
+        </div>
+
+        <div id="trivia-result" class="trivia-result hidden">
+          <img data-photo="10" alt="Trofeo de amor" class="smart-photo mini-circle-photo" />
+          <h3 id="trivia-result-title"></h3>
+          <p id="trivia-result-desc"></p>
+          <button id="btn-retry-trivia" class="btn-outline">Jugar otra vez</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: 4 SOBRES CON SELLO DE CERA Y ESTADO "LEÍDA" -->
+    <section class="slide" data-slide="9">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Cartas selladas con oro</p>
+        <h2 class="slide-title">Ábrelas cuando me necesites</h2>
+        <div class="letters-meta">
+          <span id="letters-progress-badge" class="gold-badge">0 / 4 cartas abiertas</span>
+        </div>
+        <div class="envelopes-grid">
+          <button class="envelope-card" data-letter="0">
+            <span class="env-read-badge hidden">Leída ✓</span>
+            <div class="env-flap"></div>
+            <div class="wax-seal">💙</div>
+            <h4>Ábrelo cuando estés triste</h4>
+            <span>Toca para romper el sello</span>
+          </button>
+          <button class="envelope-card" data-letter="1">
+            <span class="env-read-badge hidden">Leída ✓</span>
+            <div class="env-flap"></div>
+            <div class="wax-seal">✨</div>
+            <h4>Ábrelo cuando me extrañes</h4>
+            <span>Toca para romper el sello</span>
+          </button>
+          <button class="envelope-card" data-letter="2">
+            <span class="env-read-badge hidden">Leída ✓</span>
+            <div class="env-flap"></div>
+            <div class="wax-seal">🌙</div>
+            <h4>Ábrelo cuando no puedas dormir</h4>
+            <span>Toca para romper el sello</span>
+          </button>
+          <button class="envelope-card" data-letter="3">
+            <span class="env-read-badge hidden">Leída ✓</span>
+            <div class="env-flap"></div>
+            <div class="wax-seal">💛</div>
+            <h4>Ábrelo si dudas cuánto te amo</h4>
+            <span>Toca para romper el sello</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: PASAPORTE GALÁCTICO DE PROMESAS -->
+    <section class="slide" data-slide="10">
+      <div class="slide-inner card-glass passport-shell">
+        <p class="eyebrow">Edición especial · Solo para dos</p>
+        <h2 class="slide-title">Pasaporte Galáctico de Promesas</h2>
+
+        <div class="boarding-pass">
+          <div class="bp-left">
+            <div class="bp-route">
+              <div><small>ORIGEN</small><strong>UIO</strong><span>Quito</span></div>
+              <div class="bp-track-wrap">
+                <div class="bp-track-line">
+                  <div id="promise-meter-fill" class="bp-track-fill"></div>
+                  <span id="bp-comet" class="bp-comet">✈</span>
+                </div>
+                <small id="promise-meter-label">0 de 6 sellos</small>
+              </div>
+              <div><small>DESTINO</small><strong>MEX</strong><span>México</span></div>
+            </div>
+            <div class="bp-meta">
+              <div><small>PASAJEROS</small><strong>Emily &amp; Pablo</strong></div>
+              <div><small>VUELO</small><strong>AMOR-1603</strong></div>
+              <div><small>ASIENTO</small><strong>∞A · Juntos</strong></div>
+            </div>
+          </div>
+          <div class="bp-right">
+            <img data-photo="12" alt="Foto de pasaporte galáctico" class="smart-photo bp-avatar" />
+            <span id="bp-status-badge" class="gold-badge">En ruta ✨</span>
+          </div>
+        </div>
+
+        <p class="passport-hint">Toca cada cápsula para estampar el sello oficial de nuestro pasaporte:</p>
+        <div class="stamps-grid" id="promises-list"></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: "ERES MI CONSTELACIÓN FAVORITA" — UNIVERSO CON ZOOM -->
+    <section class="slide" data-slide="11">
+      <div class="slide-inner galaxy-card">
+        <div class="galaxy-top-row">
+          <div>
+            <p class="eyebrow">Explora cada estrella</p>
+            <h2 class="slide-title compact-title">Eres mi constelación favorita</h2>
+          </div>
+          <div class="galaxy-controls">
+            <button id="gal-tour-btn" class="btn-gold-sm">Viajar por las estrellas ✨</button>
+            <button id="gal-reset-btn" class="btn-outline btn-sm">Ver todo el universo</button>
+          </div>
+        </div>
+
+        <div class="galaxy-viewport" id="galaxy-viewport">
+          <div class="galaxy-world" id="galaxy-world">
+            <div class="galaxy-dust" id="galaxy-dust" aria-hidden="true"></div>
+            <svg class="galaxy-lines" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+              <polyline id="galaxy-polyline" fill="none" stroke="rgba(249,224,118,0.34)" stroke-width="1.8" stroke-dasharray="5 6" />
+              <polyline id="galaxy-polyline-glow" fill="none" stroke="rgba(79,195,247,0.22)" stroke-width="5" />
+            </svg>
+            <div id="galaxy-stars-layer" class="galaxy-stars-layer"></div>
+          </div>
+
+          <div id="galaxy-intro-tip" class="galaxy-intro-tip">
+            Toca cualquier estrella para hacer zoom y descubrir una foto 💙
+          </div>
+
+          <div id="galaxy-hud" class="galaxy-hud hidden">
+            <button id="gal-hud-close" class="modal-close small-close" aria-label="Alejar cámara">✕</button>
+            <img id="gal-hud-photo" alt="Foto de la estrella" class="smart-photo gal-hud-photo" />
+            <div class="gal-hud-body">
+              <span id="gal-hud-coord" class="gold-badge">Estrella 01 / 15</span>
+              <h3 id="gal-hud-title">Título</h3>
+              <p id="gal-hud-desc">Mensaje</p>
+              <div class="gal-hud-actions">
+                <button id="gal-prev-star" class="icon-btn" aria-label="Estrella anterior">‹</button>
+                <button id="gal-zoom-photo" class="btn-gold-sm">Ampliar foto 🔍</button>
+                <button id="gal-next-star" class="icon-btn" aria-label="Siguiente estrella">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: RULETA ESTELAR CON BOTÓN DE WHATSAPP A PABLITO BONITO -->
+    <section class="slide" data-slide="12">
+      <div class="slide-inner card-glass roulette-shell">
+        <p class="eyebrow">Casino del amor · Edición limitada</p>
+        <h2 class="slide-title">Ruleta estelar de vales</h2>
+
+        <div class="wheel-layout">
+          <div class="wheel-cabinet">
+            <div class="wheel-marquee" id="wheel-marquee" aria-hidden="true"></div>
+            <div class="wheel-pointer" id="wheel-pointer">▼</div>
+            <canvas id="wheel-canvas" width="320" height="320"></canvas>
+            <button id="btn-spin-wheel" class="wheel-center-btn">GIRAR</button>
+          </div>
+
+          <div class="wheel-side">
+            <div id="wheel-ticket" class="voucher-ticket">
+              <div class="vt-head">
+                <span class="gold-badge" id="wheel-code">VALE OFICIAL · MUCHI</span>
+                <span class="vt-valid">Válido para siempre</span>
+              </div>
+              <div class="vt-body">
+                <img data-photo="14" alt="Sorpresa de la ruleta" class="smart-photo mini-circle-photo" />
+                <div>
+                  <h3 id="wheel-prize-title">¡Toca GIRAR en el centro!</h3>
+                  <p id="wheel-prize-desc">Cada estrella guarda un regalo único para cobrar por WhatsApp conmigo cuando tú digas.</p>
+                </div>
+              </div>
+              <div class="vt-actions">
+                <button id="btn-spin-alt" class="btn-gold-sm">Girar ruleta ✨</button>
+                <button id="btn-wa-voucher" class="btn-wa btn-sm hidden">Envía un mensaje a Pablito bonito 💌</button>
+              </div>
+            </div>
+
+            <div class="voucher-collection">
+              <p class="tiny-label">Tus vales desbloqueados (<span id="voucher-count">0</span> / 8) · Toca cualquiera para enviarlo</p>
+              <div id="voucher-chips" class="voucher-chips">
+                <span class="empty-chip">Gira para desbloquear tu primer vale ✨</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: TARJETA RASPABLE MÁGICA + VOLVER A RASPAR -->
+    <section class="slide" data-slide="13">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Un mensaje oculto bajo el polvo de estrellas</p>
+        <h2 class="slide-title">Raspa el cielo para descubrirlo</h2>
+        <div class="scratch-container">
+          <div class="scratch-under">
+            <img data-photo="15" alt="Foto secreta raspable" class="smart-photo scratch-photo" />
+            <div class="scratch-text">
+              <h3>Mi hogar favorito eres tú</h3>
+              <p>
+                No importa la distancia ni las fronteras: cada día contigo se siente tan verdadero como la luz de las estrellas. Te amo <strong>muchi</strong>, Emily.
+              </p>
+            </div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+        <div class="cta-row">
+          <span id="scratch-pct" class="gold-badge">Descubierto: 0%</span>
+          <button id="btn-reveal-scratch" class="btn-outline btn-sm">Revelar todo ✨</button>
+          <button id="btn-reset-scratch" class="btn-outline btn-sm hidden">Volver a raspar ↺</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: VINILO GIRATORIO + BANDA SONORA + POEMA -->
+    <section class="slide" data-slide="14">
+      <div class="slide-inner card-glass">
+        <p class="eyebrow">Antes de la última estrella</p>
+        <h2 class="slide-title">Nuestra banda sonora &amp; un poema</h2>
+
+        <div class="music-feature">
+          <div class="vinyl-disc" id="vinyl-disc" title="Toca para reproducir o pausar">
+            <div class="vinyl-label">
+              <img data-photo="13" alt="Portada del vinilo" class="smart-photo" />
+            </div>
+          </div>
+          <div class="mf-info">
+            <p class="tiny-label">Sonando en este universo</p>
+            <h3 id="feature-track-title">Stand By Me — Ben E. King</h3>
+            <div class="equalizer" id="equalizer">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <button id="btn-feature-play" class="btn-gold-sm">▶ / ❚❚</button>
+        </div>
+
+        <div class="mood-chips">
+          <button class="chip" data-jump-track="2">💍 Marry You</button>
+          <button class="chip" data-jump-track="10">🔥 Risk It All</button>
+          <button class="chip" data-jump-track="11">✨ Die With A Smile</button>
+          <button class="chip" data-jump-track="20">🇲🇽 Te Amo y Más</button>
+          <button class="chip" data-jump-track="31">🇪🇨 En Otros Mundos</button>
+          <button class="chip" data-jump-track="32">💙 Plan</button>
+        </div>
+
+        <div class="poem-box">
+          <p id="typewriter-poem" class="poem-text"></p>
+          <button id="btn-replay-poem" class="text-link poem-replay-btn">Repetir poema ↺</button>
+        </div>
+
+        <div class="cta-row">
+          <button id="btn-go-finale" class="btn-gold">Hay algo que quiero preguntarte… →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: EL GRAN FINAL + ACTA DE MATRIMONIO EXCLUSIVA (foto16) -->
+    <section class="slide" data-slide="15">
+      <div class="slide-inner finale-layout">
+        <div id="proposal-card" class="proposal-card">
+          <div class="ring-halo" aria-hidden="true">
+            <span class="ring-icon">💍</span>
+          </div>
+          <p class="eyebrow">Emily Castillo · Mi corazoncito azul</p>
+          <h1 class="proposal-title">¿Te casarías conmigo?</h1>
+          <p class="proposal-sub">
+            No te hablo solo de una fecha o un papel: te hablo de elegirte hoy, mañana, en cada risa compartida, en nuestro primer abrazo real y en cada vida que nos toque vivir. Te amo <strong>muchi</strong>.
+          </p>
+
+          <div class="proposal-arena" id="proposal-arena">
+            <button id="btn-yes" class="btn-yes">¡Sí, mil veces sí! 💍💙</button>
+            <button id="btn-no" class="btn-no">No…</button>
+          </div>
+          <p id="no-reaction" class="no-reaction"></p>
+        </div>
+
+        <div id="celebration-card" class="celebration-card hidden">
+          <span class="cert-serial-pill">ACTA Nº: 2026-EMY-PABLO-001 · TESTIGO: EL DESTINO</span>
+          <h1 class="script-title">¡Dijo que sí!</h1>
+          <h2 class="proposal-sub-gold">Emily Castillo &amp; Pablo Fernández</h2>
+          <p class="celebration-msg">
+            De Quito a México, hoy, mañana y en todos los mundos. Gracias por elegirme y por hacerme el hombre más feliz del universo, mi corazoncito azul. Te amo <strong>muchi</strong>. 💍✨
+          </p>
+
+          <!-- EXCLUSIVO DE ESTA DIAPOSITIVA: foto16 (Acta de matrimonio) -->
+          <div class="certificate-showcase">
+            <button id="btn-zoom-cert" class="certificate-frame" title="Toca para ver el acta en grande">
+              <img id="marriage-cert-img" data-photo="16" alt="Acta de Matrimonio Civil de Emily y Pablo" class="smart-photo certificate-img" />
+              <span class="cert-zoom-hint">Toca el acta para verla en grande 🔍</span>
+            </button>
+          </div>
+
+          <div id="promise-certificate-date" class="gold-badge"></div>
+
+          <div class="cta-row cert-actions">
+            <button id="btn-share-cert-wa" class="btn-wa">Compartir acta con mi esposito hermoso 💍💌</button>
+            <button id="btn-download-cert" class="btn-gold-sm">Descargar acta 📥</button>
+          </div>
+
+          <div class="cta-row compact-row">
+            <button id="btn-more-fireworks" class="btn-outline btn-sm">Más fuegos artificiales 🎆</button>
+            <button id="btn-restart-deck" class="btn-outline btn-sm">Volver al inicio ↺</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegación inferior -->
+  <footer class="bottom-nav">
+    <button id="btn-prev-slide" class="nav-pill" aria-label="Diapositiva anterior">← Anterior</button>
+    <div id="slide-dots" class="slide-dots" aria-label="Ir a diapositiva"></div>
+    <button id="btn-next-slide" class="nav-pill nav-pill-gold" aria-label="Siguiente diapositiva">Siguiente →</button>
+  </footer>
+
+  <!-- Modal para cartas -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-box parchment-box">
+      <button id="btn-close-letter" class="modal-close" aria-label="Cerrar carta">✕</button>
+      <img data-photo="11" alt="Recuerdo para esta carta" class="smart-photo modal-photo" />
+      <span id="letter-modal-tag" class="gold-badge"></span>
+      <h3 id="letter-modal-title"></h3>
+      <p id="letter-modal-body"></p>
+      <span class="letter-sign">Con todo mi amor,<br />Tu Pablo 💙</span>
+    </div>
+  </div>
+
+  <!-- Lightbox para ampliar cualquier foto (incluye el acta) -->
+  <div id="lightbox-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button id="btn-close-lightbox" class="modal-close" aria-label="Cerrar foto">✕</button>
+      <img id="lightbox-img" alt="Foto ampliada" />
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Aviso flotante -->
+  <div id="toast" class="toast hidden"></div>
+
+  <audio id="bg-audio" preload="metadata"></audio>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
